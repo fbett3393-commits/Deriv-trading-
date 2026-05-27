@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fextoh Trading Hub</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#07111f;
+    color:white;
+    overflow-x:hidden;
+}
+
+header{
+    background:linear-gradient(90deg,#0f172a,#111827);
+    padding:20px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#22c55e;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:20px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.hero{
+    text-align:center;
+    padding:80px 20px;
+    background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+    url('https://images.unsplash.com/photo-1642052502308-1d6ef5d1e4f4?q=80&w=1200&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+}
+
+.hero h1{
+    font-size:55px;
+    color:#22c55e;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:20px;
+    max-width:700px;
+    margin:auto;
+    color:#e5e7eb;
+}
+
+.hero button{
+    margin-top:25px;
+    padding:15px 35px;
+    border:none;
+    background:#22c55e;
+    color:white;
+    font-size:18px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero button:hover{
+    background:#16a34a;
+    transform:scale(1.05);
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding:50px 0;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.section-title h2{
+    font-size:40px;
+    color:#22c55e;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#111827;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 0 15px rgba(0,0,0,0.4);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card h3{
+    margin-bottom:15px;
+    color:#22c55e;
+}
+
+.signal{
+    background:#0f172a;
+    padding:15px;
+    border-radius:15px;
+    margin-bottom:15px;
+    border-left:5px solid #22c55e;
+}
+
+.clock{
+    text-align:center;
+    font-size:35px;
+    color:#22c55e;
+    margin-top:20px;
+    font-weight:bold;
+}
+
+.calculator{
+    background:#111827;
+    padding:30px;
+    border-radius:20px;
+    max-width:500px;
+    margin:auto;
+}
+
+.calculator input{
+    width:100%;
+    padding:15px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+}
+
+.calculator button{
+    width:100%;
+    padding:15px;
+    border:none;
+    background:#22c55e;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.result{
+    margin-top:15px;
+    font-size:22px;
+    color:#22c55e;
+    text-align:center;
+}
+
+.vip-box{
+    background:#111827;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+}
+
+.vip-content{
+    display:none;
+    margin-top:20px;
+}
+
+.socials{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-top:30px;
+}
+
+.socials a{
+    width:60px;
+    height:60px;
+    background:#22c55e;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:50%;
+    color:white;
+    font-size:28px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.socials a:hover{
+    transform:scale(1.1);
+}
+
+footer{
+    background:#020617;
+    text-align:center;
+    padding:25px;
+    margin-top:50px;
+    color:#cbd5e1;
+}
+
+.login-box{
+    background:#111827;
+    max-width:400px;
+    margin:40px auto;
+    padding:30px;
+    border-radius:20px;
+}
+
+.login-box input{
+    width:100%;
+    padding:15px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+}
+
+.login-box button{
+    width:100%;
+    padding:15px;
+    border:none;
+    background:#22c55e;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<div class="logo">Fextoh Trading Hub</div>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">Signals</a></li>
+<li><a href="#">VIP</a></li>
+<li><a href="#">Calculator</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero">
+
+<h1>Professional Forex Trading Signals</h1>
+
+<p>
+Trade smarter with real forex signals, market analysis,
+VIP entries, and profit calculations.
+</p>
+
+<button onclick="alert('Welcome to Fextoh Trading Hub')">
+Join Trading Community
+</button>
+
+<div class="clock" id="clock"></div>
+
+</section>
+
+<div class="container">
+
+<div class="section-title">
+<h2>Live Market Signals</h2>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h3>EUR/USD</h3>
+<div class="signal">
+BUY NOW 🔥<br><br>
+Entry: 1.0850<br>
+TP: 1.0920<br>
+SL: 1.0800
+</div>
+</div>
+
+<div class="card">
+<h3>GBP/USD</h3>
+<div class="signal">
+SELL NOW 📉<br><br>
+Entry: 1.2750<br>
+TP: 1.2680<br>
+SL: 1.2800
+</div>
+</div>
+
+<div class="card">
+<h3>XAU/USD GOLD</h3>
+<div class="signal">
+BUY GOLD 🟢<br><br>
+Entry: 2320<br>
+TP: 2350<br>
+SL: 2300
+</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="container">
+
+<div class="section-title">
+<h2>Profit Calculator</h2>
+</div>
+
+<div class="calculator">
+
+<input type="number" id="capital" placeholder="Enter Capital">
+
+<input type="number" id="percent" placeholder="Profit Percentage">
+
+<button onclick="calculateProfit()">Calculate Profit</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+</div>
+
+<div class="container">
+
+<div class="section-title">
+<h2>VIP Signals Access</h2>
+</div>
+
+<div class="vip-box">
+
+<p>Enter VIP Password to Unlock Premium Signals</p>
+
+<br>
+
+<button onclick="unlockVIP()" style="padding:15px 30px;background:#22c55e;border:none;color:white;border-radius:10px;cursor:pointer;">
+Unlock VIP
+</button>
+
+<div class="vip-content" id="vipContent">
+
+<h3 style="color:#22c55e;">VIP GOLD SIGNAL 🔥</h3>
+
+<p style="margin-top:20px;">
+XAU/USD BUY<br><br>
+Entry: 2325<br>
+Take Profit: 2360<br>
+Stop Loss: 2310
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="container">
+
+<div class="section-title">
+<h2>Member Login</h2>
+</div>
+
+<div class="login-box">
+
+<input type="text" id="username" placeholder="Username">
+
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+</div>
+
+</div>
+
+<div class="socials">
+
+<a href="https://wa.me/254734208783" target="_blank">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<a href="#">
+<i class="fab fa-telegram"></i>
+</a>
+
+</div>
+
+<footer>
+
+<h3>Fextoh Trading Hub</h3>
+
+<p>Professional Forex Signals & Trading Education</p>
+
+<p style="margin-top:10px;">
+WhatsApp: 0734208783
+</p>
+
+</footer>
+
+<script>
+
+function updateClock(){
+
+let now = new Date();
+
+let time = now.toLocaleTimeString();
+
+document.getElementById("clock").innerHTML = time;
+
+}
+
+setInterval(updateClock,1000);
+
+function calculateProfit(){
+
+let capital = document.getElementById("capital").value;
+
+let percent = document.getElementById("percent").value;
+
+let profit = (capital * percent) / 100;
+
+document.getElementById("result").innerHTML =
+"Estimated Profit: $" + profit;
+
+}
+
+function unlockVIP(){
+
+let password = prompt("Enter VIP Password");
+
+if(password === "1434205"){
+
+document.getElementById("vipContent").style.display = "block";
+
+alert("VIP Signals Unlocked");
+
+}else{
+
+alert("Wrong Password");
+
+}
+
+}
+
+function login(){
+
+let username = document.getElementById("username").value;
+
+let password = document.getElementById("password").value;
+
+if(username === "Deriv trading" && password === "143420"){
+
+alert("Login Successful");
+
+}else{
+
+alert("Wrong Login Details");
+
+}
+
+}
+
+</script>
+
+</body>
+  </html>
